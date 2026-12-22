@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Andrea Moskovljevic Haddad</title>
 <meta name="description" content="Growth & marketing leader. 10 years across working, consulting and teaching in Belgrade, New York and Paris.">
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
@@ -9,11 +9,11 @@
 /* Layout: an object-trail hero (a cursor trail of real photo cut-outs from Belgrade, NYC, Paris, the classroom) around one huge grotesk headline,
    then a calm, white editorial page. Baby lime is the only colour; it appears as highlighter, hover and the contact block. */
 :root {
-  --bg: #FCFCFA;
-  --surface: #F2F4EC;
+  --bg: #FFFFFF;
+  --surface: rgba(246, 247, 252, .72);
   --ink: #282427;
-  --muted: #6A6570;
-  --line: #E4E5DE;
+  --muted: #5E6073;
+  --line: rgba(32, 34, 60, .10);
   --lime: #DDF7A0;
   --lime-strong: #C3EC72;
   --on-lime: #1F1D20;
@@ -37,19 +37,19 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141215; --surface: #1F1C20; --ink: #F4F2EF; --muted: #A49FA7; --line: #2F2B31;
+    --bg: #0F0E14; --surface: rgba(34, 32, 44, .66); --ink: #F4F2EF; --muted: #A8A6B8; --line: rgba(255,255,255,.12);
     --lime: #D6F59A; --lime-strong: #C3EC72; --on-lime: #1F1D20; --placeholder: #F0A070; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141215; --surface: #1F1C20; --ink: #F4F2EF; --muted: #A49FA7; --line: #2F2B31;
+  --bg: #0F0E14; --surface: rgba(34, 32, 44, .66); --ink: #F4F2EF; --muted: #A8A6B8; --line: rgba(255,255,255,.12);
   --lime: #D6F59A; --lime-strong: #C3EC72; --on-lime: #1F1D20; --placeholder: #F0A070; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; }
+html { scroll-behavior: smooth; overflow-x: clip; background: var(--bg); }
 body {
-  background: var(--bg); color: var(--ink);
+  background: transparent; color: var(--ink);
   font-family: var(--f-body); font-size: var(--step-0); line-height: 1.6;
   -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
@@ -95,6 +95,8 @@ section { padding-block: clamp(72px, 11vw, 140px); }
 .brand-mark { width: auto; height: 40px; fill: currentColor; flex: none; transition: rotate .4s cubic-bezier(.3,1.6,.5,1); }
 .brand:hover .brand-mark, .brand:hover .brand-icon { rotate: -8deg; }
 .brand-icon { width: 40px; height: 40px; display: block; transition: rotate .4s cubic-bezier(.3,1.6,.5,1); }
+.brand-morph { width: 58px; color: var(--ink); flex: none; }
+.brand-morph .amh-stage { border-radius: 8px; }
 .nav-links { display: flex; gap: 28px; align-items: center; }
 .nav-links a:not(.btn) { text-decoration: none; color: var(--muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; }
 .nav-links a:not(.btn):hover { color: var(--ink); }
@@ -209,7 +211,7 @@ section { padding-block: clamp(72px, 11vw, 140px); }
 
 /* Expertise (after Dapper's services block): label | headline, then photo | growing tiles.
    Hovering a tile widens its column and heightens its row, and reveals the description. */
-.expertise { background: var(--bg); padding-top: 0; }
+.expertise { background: transparent; padding-top: 0; }
 .x-row-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; }
 .x-eyebrow { display: flex; align-items: center; gap: 10px; align-self: start; padding-top: .5em; }
 .x-flag { width: 14px; height: 12px; background: var(--lime-strong); clip-path: polygon(38% 0, 100% 0, 72% 53%, 0 100%, 0 26%); }
@@ -431,6 +433,45 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
 .speak-cta p { font-family: var(--f-display); font-weight: 700; font-size: var(--step-2); letter-spacing: -0.025em; text-transform: uppercase; }
 @media (max-width: 900px) { .badges { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; } .badge { rotate: 0deg; } }
 
+
+/* ===== 2027 layer: living gradient mesh, glass cards, scroll progress, tilt + magnetic motion ===== */
+.mesh { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.mesh i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .85; will-change: transform; }
+.mesh .m1 { width: 62vmax; height: 62vmax; left: -18vmax; top: -22vmax; background: radial-gradient(circle at 40% 40%, #DDF7A0, rgba(221,247,160,0) 68%); animation: drift1 26s ease-in-out infinite alternate; }
+.mesh .m2 { width: 58vmax; height: 58vmax; right: -20vmax; top: 6vmax; background: radial-gradient(circle at 50% 50%, #DCD3FF, rgba(220,211,255,0) 68%); animation: drift2 32s ease-in-out infinite alternate; }
+.mesh .m3 { width: 54vmax; height: 54vmax; left: 12vmax; bottom: -26vmax; background: radial-gradient(circle at 50% 50%, #C9EEFF, rgba(201,238,255,0) 68%); animation: drift3 38s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(14vmax, 10vmax) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(-16vmax, 12vmax) scale(.92); } }
+@keyframes drift3 { to { transform: translate(18vmax, -10vmax) scale(1.1); } }
+:root[data-theme="dark"] .mesh i { opacity: .32; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mesh i { opacity: .32; } }
+
+.progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--lime-strong), #B9A6FF, #8FD8FF); pointer-events: none; }
+
+/* glass surfaces */
+.pillar, .badge-card, .g-tile:not(.is-cta), .offer { backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+.pillar, .badge-card { border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 20px 40px -24px rgba(40,36,80,.25); }
+.pillar { transform-style: preserve-3d; }
+.pillar:hover { transform: translateY(-6px) perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.badge-card { transition: transform .25s ease-out; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.contact { background: linear-gradient(120deg, #DDF7A0, #E9F7B6, #D4EEFF, #E4DAFF, #DDF7A0); background-size: 320% 320%; animation: gradShift 18s ease-in-out infinite; }
+@keyframes gradShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.btn-primary { will-change: transform; }
+.btn[data-magnet] { transition: transform .25s cubic-bezier(.2,.7,.2,1), background .25s ease, color .25s ease, border-color .25s ease; }
+
+/* section headlines: words rise in with a soft blur */
+.section-head h2 .wd { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(8px); }
+.section-head.reveal-in h2 .wd, .section-head:not(.reveal-pending) h2 .wd { opacity: 1; transform: none; filter: none; transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; transition-delay: calc(var(--k) * 70ms + 120ms); }
+@media (prefers-reduced-motion: reduce) { .mesh i, .contact { animation: none !important; } .section-head h2 .wd { opacity: 1; transform: none; filter: none; } }
+
+
+/* Contact: "coming soon" card */
+.soon { background: rgba(255,255,255,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #1F1D20; border-radius: var(--radius); padding: clamp(26px, 4vw, 46px); display: grid; gap: 22px; justify-items: start; rotate: 1deg; box-shadow: 0 18px 40px rgba(20,18,21,.12); }
+.soon-badge { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; background: #1F1D20; color: #DDF7A0; padding: 6px 12px; border-radius: 999px; }
+.soon-title { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 3.6vw, 2.8rem); letter-spacing: -0.035em; line-height: 1; text-transform: uppercase; text-wrap: balance; }
+@media (max-width: 860px) { .soon { rotate: 0deg; } }
+
+
 /* Reveal: JS hides only what starts below the first screen */
 .reveal-pending { opacity: 0; transform: translateY(28px); }
 .reveal-in { opacity: 1; transform: none; transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
@@ -442,10 +483,12 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
 </style>
 
 
-</head><body>
+<div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <nav class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Andrea Moskovljevic Haddad, back to top"><img class="brand-icon" src="logo/andrea-icon-ink.svg" width="40" height="40" alt=""></a>
+    <div class="brand-morph" data-andrea-morph data-controls="false" data-aspect="1.3" title="Click me"></div>
     <div class="nav-links">
       <a href="#story">Story</a>
       <a href="#clients">Clients</a>
@@ -807,41 +850,16 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
     <div class="reveal">
       <span class="label">Contact</span>
       <h2><span class="script">so, what are we</span>building next?</h2>
-      <p class="intro">Founder, school or event organiser? Tell me what you're working on and I'll get back to you.</p>
+      <p class="intro">Founder, school or event organiser? Tell me what you're working on.</p>
       <div class="channels">
         <div class="channel"><span class="label">LinkedIn</span><a class="v" href="https://fr.linkedin.com/in/andrea-moskovljevic" target="_blank" rel="noopener">in/andrea-moskovljevic</a><span aria-hidden="true">↗</span></div>
       </div>
-      <div class="phone" id="phone">
-        <svg class="dial" id="dial" viewBox="0 0 200 150" aria-hidden="true">
-          <path class="body" d="M14 134 C14 114 40 104 54 84 L72 60 H128 L146 84 C160 104 186 114 186 134 Z"/>
-          <path class="handset" d="M24 46 Q100 14 176 46"/>
-          <circle class="cup" cx="24" cy="50" r="13"/><circle class="cup" cx="176" cy="50" r="13"/>
-          <rect class="cradle" x="66" y="52" width="10" height="14" rx="3"/><rect class="cradle" x="124" y="52" width="10" height="14" rx="3"/>
-          <circle class="plate" cx="100" cy="98" r="35"/>
-          <g class="wheel" id="wheel"><circle cx="100" cy="98" r="31"/><circle class="hub" cx="100" cy="98" r="6"/></g>
-          <rect class="stop" x="127" y="108" width="11" height="6" rx="2" transform="rotate(28 132 111)"/>
-        </svg>
-        <div class="phone-text">
-          <p class="ph-dialing" aria-hidden="true">Dialing…</p>
-          <p class="ph-kidding">Just kidding. Fill in the form <span class="side" aria-hidden="true">→</span><span class="down" aria-hidden="true">↓</span></p>
-        </div>
-      </div>
     </div>
-    <form class="reveal" id="contactForm" novalidate>
-      <div class="row"><label for="f-name">Your Full Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="row"><label for="f-email">Your Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="row"><label for="f-company">Name of your company</label><input id="f-company" name="company" autocomplete="organization"></div>
-      <div class="row"><label for="f-topic">I'm reaching out about</label>
-        <select id="f-topic" name="topic">
-          <option>Consulting or advisory</option>
-          <option>Teaching</option>
-          <option>Talk or workshop</option>
-          <option>Something else</option>
-        </select></div>
-      <div class="row"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="A few lines about you and what you need"></textarea></div>
-      <button class="btn btn-primary" type="submit">Send message <span class="arrow">→</span></button>
-      <p class="form-msg" id="formMsg" aria-live="polite"></p>
-    </form>
+    <aside class="soon reveal">
+      <span class="soon-badge">Contact form · coming soon</span>
+      <p class="soon-title">Contact me on LinkedIn in the meantime.</p>
+      <a class="btn btn-primary" href="https://fr.linkedin.com/in/andrea-moskovljevic" target="_blank" rel="noopener">Contact me on LinkedIn <span class="arrow">→</span></a>
+    </aside>
   </div>
 </section>
 </main>
@@ -851,6 +869,7 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
     <details class="credits"><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File%3ATour_Eiffel_Wikimedia_Commons.jpg" target="_blank" rel="noopener">Tour Eiffel Wikimedia Commons.jpg</a> · Benh LIEU SONG · Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File%3ARhythmic_gymnastics_apparatus_2.jpg" target="_blank" rel="noopener">Rhythmic gymnastics apparatus 2.jpg</a> · Гимнасто4ка · CC0</li><li><a href="https://commons.wikimedia.org/wiki/File%3ACroissant%2C_whole.jpg" target="_blank" rel="noopener">Croissant, whole.jpg</a> · SKopp · CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File%3AYellow_cab_-_panoramio_%281%29.jpg" target="_blank" rel="noopener">Yellow cab - panoramio (1).jpg</a> · L-BBE · CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File%3AA_cup_of_espresso.jpg" target="_blank" rel="noopener">A cup of espresso.jpg</a> · Vee Satayamas · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File%3ASerbia_Belgrade_%D0%91%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D0%B4_Passport_Stamp_entry_Sea.jpg" target="_blank" rel="noopener">Serbia Belgrade Београд Passport Stamp entry Sea.jpg</a> · NagerLB · CC0</li><li><a href="https://commons.wikimedia.org/wiki/File%3AComputer_Running_Raptor_Linux.jpg" target="_blank" rel="noopener">Computer Running Raptor Linux.jpg</a> · Shakaweaaron · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File%3AMetropolitain.jpg" target="_blank" rel="noopener">Metropolitain.jpg</a> · The original uploader was ChrisO at English Wikipedia. · CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File%3AMoscow_State_University_blackboard_2025-02_1739112877.tif" target="_blank" rel="noopener">Moscow State University blackboard 2025-02 1739112877.tif</a> · Artyom Svetlov · CC BY 4.0</li></ul></details></div>
 </footer>
 
+<script src="logo/andrea-morph.js"></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -885,7 +904,7 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
   pool.forEach(k => { const i = new Image(); i.src = `objects/${k}.webp`; }); // preload
   const coarse = matchMedia('(pointer: coarse)').matches;
   let deck = [], live = 0, lastT = 0, lastX = -999, lastY = -999;
-  const scale = {};
+  const scale = { chalkboard: 0.6 }; // the chalkboard photo is visually heavy, so it is drawn smaller
   const next = () => { if (!deck.length) deck = [...pool].sort(() => Math.random() - .5); return deck.pop(); };
   const spawn = (x, y) => {
     if (live >= 40) return;
@@ -934,6 +953,36 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
     }
   }
 
+
+  // 2027 motion layer: scroll progress bar, card tilt toward the cursor, magnetic buttons, word-by-word headlines
+  const bar = document.getElementById('progress');
+  const setBar = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0).toFixed(4) + ')'; };
+  addEventListener('scroll', setBar, { passive: true }); addEventListener('resize', setBar); setBar();
+
+  document.querySelectorAll('.section-head h2').forEach(h => {
+    let k = 0;
+    h.innerHTML = h.textContent.trim().split(/\s+/).map(w => `<span class="wd" style="--k:${k++}">${w}</span>`).join(' ');
+  });
+
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.pillar, .badge-card').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 9).toFixed(2) + 'deg');
+      });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+    document.querySelectorAll('.btn-primary').forEach(b => {
+      if (b.closest('.hero-ctas')) return; // hero buttons stay perfectly still
+      b.setAttribute('data-magnet', '');
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        b.style.transform = `translate(${(dx * .18).toFixed(1)}px, ${(dy * .28).toFixed(1)}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+  }
+
   // Reveal: only hide what starts below the first screen
   const vh = innerHeight;
   const items = [...document.querySelectorAll('.reveal')].filter(el => el.getBoundingClientRect().top > vh);
@@ -954,14 +1003,14 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
     const done = document.createElement('span'), left = document.createElement('span'), caret = document.createElement('span');
     left.className = 'rest'; left.textContent = text; caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
     lead.append(done, caret, left);
-    rest.forEach((p, i) => { p.classList.add('later'); p.style.setProperty('--d', i * 160 + 'ms'); });
+    rest.forEach((p, i) => { p.classList.add('later'); p.style.setProperty('--d', i * 100 + 'ms'); });
     let ci = 0;
     const step = () => {
       ci++; done.textContent = text.slice(0, ci); left.textContent = text.slice(ci);
-      if (ci < text.length) setTimeout(step, /[.,]/.test(text[ci - 1]) ? 380 : 55 + Math.random() * 45);
-      else setTimeout(() => rest.forEach(p => p.classList.add('shown')), 350);
+      if (ci < text.length) setTimeout(step, /[.,]/.test(text[ci - 1]) ? 130 : 16 + Math.random() * 14);
+      else setTimeout(() => rest.forEach(p => p.classList.add('shown')), 120);
     };
-    const io3 = new IntersectionObserver(es => { if (es[0].isIntersecting) { io3.disconnect(); setTimeout(step, 300); } }, { threshold: 0.3 });
+    const io3 = new IntersectionObserver(es => { if (es[0].isIntersecting) { io3.disconnect(); setTimeout(step, 120); } }, { threshold: 0.3 });
     io3.observe(typed);
   }
 
@@ -984,22 +1033,6 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
     xPhoto.classList.add('anim');
     const io5 = new IntersectionObserver(es => { if (es[0].isIntersecting) { io5.disconnect(); setTimeout(() => xPhoto.classList.add('seen'), 250); } }, { threshold: 0.3 });
     io5.observe(xPhoto);
-  }
-
-  // Rotary phone: build the ten finger holes, then dial once when it scrolls into view
-  const phone = document.getElementById('phone'), wheel = document.getElementById('wheel');
-  const NS = 'http://www.w3.org/2000/svg';
-  for (let n = 0; n < 10; n++) {
-    const a = (125 + n * 28) * Math.PI / 180, h = document.createElementNS(NS, 'circle');
-    h.setAttribute('class', 'hole'); h.setAttribute('r', 4.6);
-    h.setAttribute('cx', (100 + 22 * Math.sin(a)).toFixed(1)); h.setAttribute('cy', (98 - 22 * Math.cos(a)).toFixed(1));
-    wheel.insertBefore(h, wheel.querySelector('.hub'));
-  }
-  if (!reduce && 'IntersectionObserver' in window) {
-    const cform = document.getElementById('contactForm');
-    phone.classList.add('anim'); cform.classList.add('form-wait');
-    const io6 = new IntersectionObserver(es => { if (es[0].isIntersecting) { io6.disconnect(); setTimeout(() => phone.classList.add('go'), 400); setTimeout(() => cform.classList.add('form-in'), 4300); } }, { threshold: 0.6 });
-    io6.observe(phone);
   }
 
   // Count-up stats (only if they start off-screen)
@@ -1035,13 +1068,6 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
     const end = path.getPointAtLength(len); trav.setAttribute('cx', end.x); trav.setAttribute('cy', end.y);
   }
 
-  // Buttons preselect the form topic (and prefill a message for project/course tiles)
-  document.querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => {
-    document.getElementById('contactForm').classList.add('form-in'); // someone asked to get in touch: show the form straight away
-    document.getElementById('f-topic').value = a.dataset.topic;
-    if (a.dataset.msg) document.getElementById('f-msg').value = a.dataset.msg;
-  }));
-
   // Optional images (logos, event photos): show them when the file exists, keep the placeholder when it doesn't
   document.querySelectorAll('img.opt').forEach(img => {
     const ok = () => img.parentNode.classList.add('has-img');
@@ -1058,21 +1084,6 @@ form.form-wait.form-in { opacity: 1; visibility: visible; translate: 0 0; transi
     if (!was) t.classList.add('open');
   }));
 
-  // Copy email
-  const copyBtn = document.getElementById('copyBtn'), email = document.getElementById('email');
-  if (copyBtn && email) copyBtn.addEventListener('click', () => {
-    const done = () => { copyBtn.textContent = 'Copied'; setTimeout(() => copyBtn.textContent = 'Copy', 1600); };
-    const fallback = () => { const s = getSelection(), r = document.createRange(); r.selectNodeContents(email); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'Selected'; };
-    try { navigator.clipboard.writeText(email.textContent.trim()).then(done, fallback); } catch { fallback(); }
-  });
-
-  // Form: preview only until a form service is connected at launch
-  document.getElementById('contactForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = document.getElementById('f-name'), mail = document.getElementById('f-email'), msg = document.getElementById('formMsg');
-    if (!name.value.trim() || !mail.value.trim() || !mail.checkValidity()) { msg.textContent = 'Add your name and a valid email so I can reply.'; return; }
-    msg.textContent = 'Preview only: this form starts sending messages once the site is live.';
-  });
 })();
 </script>
 
